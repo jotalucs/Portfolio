@@ -6,10 +6,10 @@
   <title>João Lucas (JJ) — Portfólio Pessoal</title>
   <meta name="description" content="Portfólio de João Lucas (JJ), estudante de Informática para Internet de Varginha.">
 
-  <!-- Carregamento das fontes escolhidas no Google Fonts: Space Grotesk e Inter -->
+  <!-- Fontes do portfólio: Gasoek One nos títulos, Space Grotesk e Inter nos demais textos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
@@ -28,6 +28,9 @@
       --cor-borda: #e5162c;
       
       --fonte-titulo: 'Space Grotesk', sans-serif;
+      --fonte-display: 'Gasoek One', 'Space Grotesk', sans-serif;
+      --cor-titulo-display: #fff6f3;
+      --cor-relevo-titulo: #8e1428;
       --fonte-corpo: 'Inter', sans-serif;
       
       --sombra-dura: 4px 4px 0px var(--cor-secundaria);
@@ -45,6 +48,8 @@
       --cor-destaque: #fee2e2;           /* Vermelho suave para cards/detalhes */
       --cor-card-bg: #ffffff;           /* Cards limpos com fundo branco */
       --cor-card-frente: #ffffff;
+      --cor-titulo-display: #290b11;
+      --cor-relevo-titulo: #ef9aa6;
       --cor-borda: #111827;              /* Bordas pretas marcadas */
       --sombra-dura: 4px 4px 0px #111827;/* Sombra neo-brutalista preta */
     }
@@ -71,11 +76,14 @@
       transition: background-color 0.4s ease, color 0.4s ease;
     }
 
-    h1, h2, h3, .tom-descontraido {
-      font-family: var(--fonte-titulo);
-      color: var(--cor-texto);
+    h1, h2, h3 {
+      font-family: var(--fonte-display);
+      font-weight: 400;
+      color: var(--cor-titulo-display);
       text-transform: uppercase;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
+      text-shadow: -1px 1px var(--cor-relevo-titulo),
+                   -2px 2px var(--cor-relevo-titulo);
     }
 
     a {
@@ -287,10 +295,13 @@
     }
 
     .nome-gigante {
-      font-size: clamp(3.2rem, 10vw, 7.5rem);
-      line-height: 0.95;
-      color: var(--cor-texto);
-      text-shadow: 3px 3px 0px var(--cor-secundaria);
+      font-size: clamp(3.2rem, 9.5vw, 7.25rem);
+      line-height: 1.03;
+      text-shadow: -1px 1px var(--cor-relevo-titulo),
+                   -2px 2px var(--cor-relevo-titulo),
+                   -3px 3px var(--cor-relevo-titulo),
+                   -4px 4px var(--cor-relevo-titulo),
+                   -5px 5px var(--cor-relevo-titulo);
     }
 
     .frase-hero {
@@ -586,7 +597,7 @@
     @media (max-width: 600px) {
       .nav-links { gap: 0.8rem; }
       .nav-links a { font-size: 0.85rem; }
-      .nome-gigante { font-size: 2.8rem; }
+      .nome-gigante { font-size: clamp(2rem, 12vw, 2.8rem); }
       .secao { padding: 2.5rem 0; }
       .grade-cards { grid-template-columns: 1fr; }
       .rodape-grid { flex-direction: column; text-align: center; }
@@ -639,7 +650,7 @@
         <div class="pills-container">
           <span class="pill">Flamengo</span>
           <span class="pill">Futebol</span>
-          <span class="pill">FIFA</span>
+          <span class="pill">GTA</span>
         </div>
       </div>
     </section>
